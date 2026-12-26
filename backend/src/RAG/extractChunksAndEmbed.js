@@ -62,7 +62,6 @@ const extractChunksAndEmbed = async (url, onProgress = () => { }) => {
 
     onProgress({ stage: "saving in db" });
     await col.insertMany(docs);
-    console.log("Stored", docs.length, "chunks");
     return documentId;
   } catch (error) {
     console.error("Error in extractChunksAndEmbed:", error);
