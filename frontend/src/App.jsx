@@ -14,31 +14,46 @@ function App() {
       .catch((err) => console.error(err));
   }, []);
 
+  useEffect(() => {
+    function handleClick(e) {
+      // clicks on a PDF name or inside the viewer keep the selection
+      if (!e.target.closest("li button, .viewer")) setSelected(null);
+    }
+    document.addEventListener("click", handleClick);
+    return () => document.removeEventListener("click", handleClick);
+  }, []);
+
+
+
   return (
     <div>
       <h1>StudyDesk</h1>
-      <Upload onUploaded={(doc) => setDocuments((prev) => [...prev, doc])} />
-      <h2>Your PDFs</h2>
-      {documents.length === 0 && <p>No PDFs yet</p>}
-      <ul>
-        {documents.map((doc) => (
-          <li key={doc.documentId}>
-            <button
-              className={selected?.documentId === doc.documentId ? "active" : ""}
-              onClick={() => setSelected(doc)}
-            >
-              {doc.fileName}
-            </button>
-          </li>
-        ))}
-      </ul>
+      <div className={selected ? "split" : ""}>
+        <div>
+          <Upload onUploaded={(doc) => setDocuments((prev) => [...prev, doc])} />
+          <h2>Your PDFs</h2>
+          {documents.length === 0 && <p>No PDFs yet</p>}
+          <ul>
+            {documents.map((doc) => (
+              <li key={doc.documentId}>
+                <button
+                  className={selected?.documentId === doc.documentId ? "active" : ""}
+                  onClick={() => setSelected(doc)}
+                >
+                  {doc.fileName}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-      {selected && (
-        <>
-          <h2>{selected.fileName}</h2>
-          <Ask key={selected.documentId} documentId={selected.documentId} />
-        </>
-      )}
+        {selected && (
+          <div className="viewer">
+            <iframe src={selected.url} title={selected.fileName} />
+            <Ask key={selected.documentId} documentId={selected.documentId} />
+          </div>
+        )}
+      </div>
     </div>
   );
 }

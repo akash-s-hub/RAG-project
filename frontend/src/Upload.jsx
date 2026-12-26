@@ -4,6 +4,7 @@ import userId from "./userId";
 function Upload({ onUploaded }) {
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
+  const [fileName, setFileName] = useState("");
 
   async function handleChange(e) {
     const file = e.target.files[0];
@@ -14,6 +15,7 @@ function Upload({ onUploaded }) {
     formData.append("file", file);
 
     setBusy(true);
+    setFileName(file.name);
     setStatus("Uploading...");
 
     try {
@@ -43,9 +45,10 @@ function Upload({ onUploaded }) {
             setStatus(data.message);
           } else if (data.stage === "done") {
             setStatus("Done");
-            onUploaded({ documentId: data.documentId, fileName: file.name });
+            onUploaded({ documentId: data.documentId, fileName: file.name, url: data.cloudinary_url });
           } else if (data.stage === "embedding") {
-            setStatus(`Embedding ${data.done}/${data.total}`);
+            // setStatus(`Embedding ${data.done}/${data.total}`);
+            setStatus(`Embedding ${(data.done / data.total * 100).toFixed(2)}%`);
           } else {
             setStatus(data.stage);
           }
@@ -62,7 +65,7 @@ function Upload({ onUploaded }) {
   return (
     <div>
       <input type="file" accept="application/pdf" onChange={handleChange} disabled={busy} />
-      <p>{status}</p>
+      {status && <p><strong>{fileName}</strong>: {status}</p>}
     </div>
   );
 }

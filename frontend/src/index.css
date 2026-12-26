@@ -86,3 +86,32 @@ form input {
 form p {
   width: 100%;
 }
+
+#root:has(.split) {
+  max-width: 1300px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.viewer iframe {
+  width: 100%;
+  height: 65vh;
+  border: 1px solid #2e303a;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+li button {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
