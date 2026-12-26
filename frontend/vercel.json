@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/ask",
+      "destination": "https://studydesk-api-wf5k.onrender.com/ask"
+    },
+    {
+      "source": "/upload",
+      "destination": "https://studydesk-api-wf5k.onrender.com/upload"
+    },
+    {
+      "source": "/documents",
+      "destination": "https://studydesk-api-wf5k.onrender.com/documents"
+    }
+  ]
+}
