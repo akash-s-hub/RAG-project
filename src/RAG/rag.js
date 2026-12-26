@@ -16,7 +16,7 @@ async function embed(text) {
   return res.embeddings[0].values;
 }
 
-async function ask(question) {
+async function ask(question, documentId) {
   // 1. Retrieve
   const results = await col.aggregate([
     {
@@ -25,12 +25,12 @@ async function ask(question) {
         path: "embedding",
         queryVector: await embed(question),
         numCandidates: 50,
-        limit: 5,
+        limit: 8,
+        filter: { documentId },
       },
     },
     { $project: { _id: 0, page: 1, text: 1, score: { $meta: "vectorSearchScore" } } },
   ]).toArray();
-
   const context = results.map(r => `[Page ${r.page}]\n${r.text}`).join("\n\n");
 
   // 2. Augment: build the prompt
