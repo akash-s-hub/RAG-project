@@ -324,3 +324,33 @@ button:disabled {
   border-radius: 8px;
   padding: 10px 14px;
 }
+
+.open-pdf {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  .viewer iframe {
+    display: none;
+  }
+
+  .open-pdf {
+    display: block;
+    margin: 12px 16px;
+    padding: 10px;
+    text-align: center;
+    color: var(--text);
+    text-decoration: none;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+  }
+
+  .chat {
+    height: 75dvh;
+  }
+
+  /* there's no preview to jump to, so page numbers are just labels */
+  .chip {
+    pointer-events: none;
+  }
+}

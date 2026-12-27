@@ -5,9 +5,9 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      "/ask": "http://localhost:3000",
-      "/upload": "http://localhost:3000",
-      "/documents": "http://localhost:3000",
+      "/ask": "https://studydesk-api-wf5k.onrender.com",
+      "/upload": "https://studydesk-api-wf5k.onrender.com",
+      "/documents": "https://studydesk-api-wf5k.onrender.com",
     },
   },
 });

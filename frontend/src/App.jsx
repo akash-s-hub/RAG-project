@@ -71,6 +71,9 @@ function App() {
       {selected ? (
         <>
           <main className="viewer">
+            <a className="open-pdf" href={selected.url} target="_blank" rel="noreferrer">
+              Open PDF
+            </a>
             <iframe
               key={`${selected.documentId}-${target?.n || 0}`}
               src={`${selected.url}#page=${target?.documentId === selected.documentId ? target.page : 1}&view=FitH`}
